@@ -26,3 +26,32 @@ class Solution {
         return maxLength;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//using python
+class Solution(object):
+    def lengthOfLongestSubstring(self, s):
+        set1=set()
+        left=0
+        maxLength=0
+        for right in range(len(s)):
+            while s[right] in set1:
+                 set1.remove(s[left])
+                 left+=1
+            set1.add(s[right])
+            maxLength=max(maxLength,right-left+1)
+        return maxLength
+           
+      
