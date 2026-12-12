@@ -29,3 +29,33 @@ class Solution {
         return maxCount;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+// python
+class Solution(object):
+    def maxVowels(self, s, k):
+     left=0
+     count=0
+     maxcount=0
+     for right in range(len(s)):
+         ch=s[right]
+         if ch in "aeiou":
+            count+=1
+         if right-left+1>k:
+            if s[left] in "aeiou":
+                      count-=1
+            left+=1
+
+         maxcount=max(maxcount,count)
+     return maxcount      
